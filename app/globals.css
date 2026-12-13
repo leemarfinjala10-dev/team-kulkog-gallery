@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-rust: #e8590c;
+  --color-rust-deep: #c2410c;
+  --color-safety: #ffc107;
+  --color-recycle: #2e9e5b;
+  --color-ink: #121212;
+  --color-paper: #faf7f2;
+
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+
+  --font-logo: var(--font-stencil), ui-sans-serif, system-ui, sans-serif;
+  --font-head: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --c-bg: #faf7f2;
+  --c-surface: #ffffff;
+  --c-fg: #121212;
+  --c-muted: #6d6156;
+  --c-line: rgba(18, 18, 18, 0.1);
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #121212;
+  --c-surface: #1a1918;
+  --c-fg: #faf7f2;
+  --c-muted: #a79d92;
+  --c-line: rgba(250, 247, 242, 0.12);
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-fg);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+  text-rendering: optimizeSpeed;
+}
+
+/* Pure-CSS grain: tiny inline SVG, no network request. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark body::before { opacity: 0.05; }
+html[data-net="slow"] body::before { display: none; }
+
+::selection {
+  background: #e8590c;
+  color: #fff;
+}
+
+/* Caution stripe band (pure CSS) */
+.caution {
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #e8590c 0 10px,
+    #121212 10px 20px
+  );
+  background-size: 28px 28px;
+}
+
+@keyframes tk-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rise {
+  animation: tk-rise 0.36s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes tk-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade {
+  animation: tk-fade 0.2s ease both;
+}
+
+@keyframes tk-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.sheet-up {
+  animation: tk-sheet-up 0.26s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes tk-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.slide-in {
+  animation: tk-slide-in 0.26s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes tk-shimmer {
+  from { opacity: 0.45; }
+  to { opacity: 0.85; }
+}
+
+.skeleton {
+  animation: tk-shimmer 1.1s ease-in-out infinite alternate;
+}
+
+/* Slow connection / reduced motion: kill everything non-essential */
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .fade,
+  .sheet-up,
+  .slide-in,
+  .skeleton {
+    animation: none !important;
+  }
+  * { scroll-behavior: auto !important; }
+}
+
+html[data-net="slow"] .rise,
+html[data-net="slow"] .fade,
+html[data-net="slow"] .sheet-up,
+html[data-net="slow"] .slide-in,
+html[data-net="slow"] .skeleton {
+  animation: none !important;
+}
+
+html[data-net="slow"] .glass {
+  background: var(--c-surface) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--c-surface) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.tile {
+  break-inside: avoid;
+  contain: content;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #e8590c;
+  outline-offset: 2px;
+}
